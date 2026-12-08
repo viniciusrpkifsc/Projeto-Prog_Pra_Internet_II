@@ -1,0 +1,4 @@
+node_modules/
+.env
+api/public/uploads/instrutores/*
+!api/public/uploads/instrutores/.gitkeep

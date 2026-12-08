@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>PowerFit | Painel de gestão</title>
+        <link rel="icon" href="../img/favicon.svg">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="css/admin.css">
+        <script src="../js/api.js" defer></script>
+        <script src="js/dashboard.js" defer></script>
+    </head>
+    <body>
+        <div class="admin-layout">
+            <aside class="sidebar">
+                <a class="logo" href="/">POWER<span class="accent">FIT</span></a>
+                <p class="eyebrow">PAINEL DE GESTÃO</p>
+                <nav aria-label="Cadastros">
+                    <button type="button" class="menu-item active" data-panel="modalidades">Modalidades</button>
+                    <button type="button" class="menu-item" data-panel="instrutores">Instrutores</button>
+                    <button type="button" class="menu-item" data-panel="aulas">Aulas</button>
+                </nav>
+                <div class="sidebar-bottom">
+                    <a href="/" class="menu-item">Ver site público ↗</a>
+                    <button id="logout" type="button" class="menu-item">Sair da sessão</button>
+                </div>
+            </aside>
+            <main class="content">
+                <div class="admin-heading">
+                    <div>
+                        <span class="eyebrow">ADMINISTRAÇÃO / POWERFIT</span>
+                        <h1>Gerenciamento da academia</h1>
+                        <p>Cadastre, consulte, edite e exclua registros.</p>
+                    </div>
+                    <button id="refresh" type="button" class="btn btn-outline">Atualizar dados</button>
+                </div>
+                <div id="status" class="message" role="status" hidden></div>
+                <!-- Cada formulário é reutilizado para criação (POST) e edição (PUT). -->
+                <section id="panel-modalidades" class="panel">
+                    <h2>Modalidades</h2>
+                    <div class="form-crud">
+                        <h3 data-form-title>Nova modalidade</h3>
+                        <form id="form-modalidades" class="crud-form">
+                            <label>
+                                Nome
+                                <input name="nome" maxlength="100" required>
+                            </label>
+                            <label>
+                                Nível
+                                <select name="nivel" required>
+                                    <option value="">Selecione</option>
+                                    <option>Iniciante</option>
+                                    <option>Intermediário</option>
+                                    <option>Avançado</option>
+                                    <option>Todos</option>
+                                </select>
+                            </label>
+                            <label class="wide">
+                                Descrição
+                                <textarea name="descricao" maxlength="500" rows="3" required></textarea>
+                            </label>
+                            <div class="form-actions wide">
+                                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                                <button type="button" class="btn btn-outline cancel" hidden>Cancelar edição</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Nível</th>
+                                    <th>Descrição</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-modalidades"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="panel-instrutores" class="panel" hidden>
+                    <h2>Instrutores</h2>
+                    <div class="form-crud">
+                        <h3 data-form-title>Novo instrutor</h3>
+                        <form id="form-instrutores" class="crud-form" enctype="multipart/form-data">
+                            <label>
+                                Nome
+                                <input name="nome" maxlength="100" required>
+                            </label>
+                            <label>
+                                Especialidade
+                                <input name="especialidade" maxlength="150" required>
+                            </label>
+                            <label class="wide">
+                                Biografia
+                                <textarea name="bio" maxlength="500" rows="3" required></textarea>
+                            </label>
+                            <label class="wide">
+                                Foto opcional (JPEG, PNG ou WebP, até 5 MB)
+                                <input type="file" name="foto" accept="image/jpeg,image/png,image/webp">
+                            </label>
+                            <div class="wide">
+                                <img id="preview" alt="Prévia da foto" hidden>
+                                <label id="remove-photo-label" class="check" hidden>
+                                    <input type="checkbox" name="removerFoto" value="true">
+                                    Remover foto existente
+                                </label>
+                            </div>
+                            <div class="form-actions wide">
+                                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                                <button type="button" class="btn btn-outline cancel" hidden>Cancelar edição</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Foto</th>
+                                    <th>Nome</th>
+                                    <th>Especialidade</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-instrutores"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="panel-aulas" class="panel" hidden>
+                    <h2>Aulas</h2>
+                    <div class="form-crud">
+                        <h3 data-form-title>Nova aula</h3>
+                        <p class="hint">Cadastre modalidades e instrutores antes de vincular uma aula.</p>
+                        <form id="form-aulas" class="crud-form">
+                            <label class="wide">
+                                Título
+                                <input name="titulo" maxlength="100" required>
+                            </label>
+                            <label>
+                                Modalidade
+                                <select name="modalidade_id" required></select>
+                            </label>
+                            <label>
+                                Instrutor
+                                <select name="instrutor_id" required></select>
+                            </label>
+                            <label>
+                                Data
+                                <input name="data" type="date" min="1000-01-01" max="9999-12-31" required>
+                            </label>
+                            <label>
+                                Horário
+                                <input name="horario" type="time" required>
+                            </label>
+                            <label>
+                                Local
+                                <input name="local" maxlength="100" required>
+                            </label>
+                            <label>
+                                Vagas
+                                <input name="vagas" type="number" min="1" max="200" required>
+                            </label>
+                            <div class="form-actions wide">
+                                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                                <button type="button" class="btn btn-outline cancel" hidden>Cancelar edição</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Aula</th>
+                                    <th>Modalidade</th>
+                                    <th>Instrutor</th>
+                                    <th>Data / hora</th>
+                                    <th>Local / vagas</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-aulas"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>

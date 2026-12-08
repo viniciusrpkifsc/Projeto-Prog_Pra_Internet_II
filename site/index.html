@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PowerFit | Academia e treinamento</title>
+        <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/api.js" defer></script>
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <!-- Cabeçalho responsivo e alternância de tema (estrutura reaproveitada). -->
+        <header class="header">
+            <div class="container header-container">
+                <a class="logo" href="#home"><span class="brand-mark">P<span>F</span></span> POWER<span class="accent">FIT</span></a>
+                <nav id="nav" class="nav" aria-label="Navegação principal">
+                    <ul class="nav-list">
+                        <li><a class="nav-link" href="#home">Início</a></li>
+                        <li><a class="nav-link" href="#modalidades">Modalidades</a></li>
+                        <li><a class="nav-link" href="#instrutores">Instrutores</a></li>
+                        <li><a class="nav-link" href="#aulas">Aulas</a></li>
+                        <li><a class="nav-link" href="#sobre">Sobre</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Alternar tema" type="button">◐</button>
+                    <a href="/admin/" class="btn btn-outline d-none-mobile">Área admin</a>
+                    <button id="menu-btn" class="icon-btn" aria-label="Abrir menu" aria-expanded="false" type="button">☰</button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <!-- Banner rotativo com ilustrações locais: sem dependências externas. -->
+            <section id="home" class="hero" aria-label="Destaques PowerFit">
+                <div class="carousel" id="carousel">
+                    <div class="carousel-slide active">
+                        <img class="carousel-bg" src="img/slide01.svg" alt="" />
+                        <div class="carousel-content container">
+                            <span class="eyebrow">POWERFIT / TREINAMENTO INTELIGENTE</span>
+                            <h1>Mais força.<br>Mais energia.<br><span class="accent">Mais você.</span></h1>
+                            <p>Encontre a modalidade ideal e treine com uma equipe preparada para acompanhar sua evolução. </p>
+                            <a href="#modalidades" class="btn btn-primary">Explore as modalidades →</a>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img class="carousel-bg" src="img/slide02.svg" alt="" />
+                        <div class="carousel-content container">
+                            <span class="eyebrow">POWERFIT / AULAS COLETIVAS</span>
+                            <h1>Seu próximo treino<br><span class="accent">começa aqui.</span></h1>
+                            <p>Confira os horários e escolha uma atividade que combine com a sua rotina.</p>
+                            <a href="#aulas" class="btn btn-primary">Consultar agenda →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-buttons">
+                    <button class="carousel-control prev" id="btn-prev" aria-label="Slide anterior">‹</button>
+                    <button class="carousel-control next" id="btn-next" aria-label="Próximo slide">›</button>
+                    <button class="carousel-control" id="btn-pause" aria-label="Pausar carrossel">Ⅱ</button>
+                </div>
+            </section>
+            <!-- Os três componentes abaixo são preenchidos com dados da API pelo JavaScript. -->
+            <section id="modalidades" class="section bg-alt">
+                <div class="container">
+                    <div class="section-title">
+                        <span class="eyebrow">01 / MOVIMENTO</span>
+                        <h2>Escolha seu ritmo</h2>
+                        <div class="line"></div>
+                        <p>Conheça as modalidades disponíveis e descubra novas formas de se movimentar.</p>
+                    </div>
+                    <div class="grid grid-cards" id="modalidades-container" aria-live="polite">Carregando modalidades... </div>
+                </div>
+            </section>
+            <section class="section stats-section" aria-label="Números da academia">
+                <div class="container">
+                    <div class="grid grid-stats">
+                        <div class="stat-box">
+                            <span class="stat-num" id="total-modalidades">–</span>
+                            <p>Modalidades cadastradas</p>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="total-instrutores">–</span>
+                            <p>Instrutores cadastrados</p>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="total-aulas">–</span>
+                            <p>Aulas na agenda</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="instrutores" class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <span class="eyebrow">02 / EQUIPE</span>
+                        <h2>Quem treina com você</h2>
+                        <div class="line"></div>
+                        <p>Conheça os profissionais que fazem parte da PowerFit.</p>
+                    </div>
+                    <div class="grid grid-cards" id="instrutores-container" aria-live="polite">Carregando instrutores... </div>
+                </div>
+            </section>
+            <section id="aulas" class="section bg-alt">
+                <div class="container">
+                    <div class="section-title">
+                        <span class="eyebrow">03 / AGENDA</span>
+                        <h2>Planeje seu treino</h2>
+                        <div class="line"></div>
+                        <p>Consulte os horários cadastrados e filtre por modalidade.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="filtro-modalidade">Modalidade</label>
+                        <select id="filtro-modalidade">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div id="aulas-container" class="agenda" aria-live="polite">Carregando aulas...</div>
+                </div>
+            </section>
+            <section id="sobre" class="section">
+                <div class="container grid contact-layout">
+                    <div class="contact-info">
+                        <span class="eyebrow">04 / SOBRE NÓS</span>
+                        <h2>Treine no seu ritmo.</h2>
+                        <p>A PowerFit é uma academia fictícia criada para demonstrar o gerenciamento de modalidades, instrutores e aulas coletivas em um sistema integrado.</p>
+                        <a class="btn btn-primary" href="#aulas">Ver agenda</a>
+                    </div>
+                    <div class="card about-card">
+                        <h3>Como funciona</h3>
+                        <p>Explore as atividades, conheça a equipe e consulte a programação. A administração mantém o catálogo atualizado pelo painel.</p>
+                        <p>Este projeto acadêmico não realiza matrículas, reservas ou pagamentos reais.</p>
+                        <a class="btn btn-outline" href="/admin/">Acessar administração</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="container grid footer-grid">
+                <div class="brand-col">
+                    <a class="logo" href="#home">POWER<span class="accent">FIT</span></a>
+                    <p>Movimento que transforma.</p>
+                </div>
+                <div class="link-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#modalidades">Modalidades</a></li>
+                        <li><a href="#instrutores">Instrutores</a></li>
+                        <li><a href="#aulas">Agenda de aulas</a></li>
+                    </ul>
+                </div>
+                <div class="link-col">
+                    <h4>Sistema</h4>
+                    <ul>
+                        <li><a href="/admin/">Área administrativa</a></li>
+                        <li><a href="#sobre">Sobre o projeto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">PowerFit · Projeto acadêmico · Dados fictícios de demonstração</div>
+        </footer>
+    </body>
+</html>
